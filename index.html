@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yousef Saeed Ghareeb — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --ink: #181a1b;
+      --ink-secondary: #4a4f55;
+      --ink-muted: #767c84;
+      --border: #e4e1d8;
+      --accent: #0f5c54;
+      --accent-tint: #eef5f4;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Source Serif 4", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       PAGE LAYOUT: CLEAN SPLIT-RAIL ARCHITECTURE
+       ========================================================================== */
+    .layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ==========================================================================
+       LEFT STICKY SIDEBAR (IDENTITY + NAVIGATION + CONTACTS)
+       ========================================================================== */
+    .sidebar {
+      position: sticky;
+      top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .identity {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.1rem;
+    }
+
+    .name {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* Sidebar Navigation */
+    .toc {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .toc-link::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      transition: all 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .toc-link.active {
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--accent-tint);
+    }
+
+    .toc-link.active::before {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Sidebar Contacts */
+    .contact-block {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      padding: 0.35rem 0;
+      text-align: left;
+      transition: color 160ms ease;
+    }
+
+    .contact-item:hover {
+      color: var(--accent);
+    }
+
+    .contact-item .hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .external-links {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .pill-link {
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-print {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 160ms ease;
+    }
+
+    .btn-print:hover {
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       RIGHT MAIN CONTENT COLUMN
+       ========================================================================== */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 3.25rem;
+    }
+
+    .section {
+      scroll-margin-top: 2.5rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    /* Profile */
+    .profile-text {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.75rem;
+    }
+
+    /* Education */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .edu-degree {
+      margin: 0 0 0.25rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-uni {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    .edu-meta {
+      text-align: right;
+    }
+
+    .edu-status {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .edu-gpa {
+      margin-top: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Training */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      display: inline-block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .entry-bullets {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    .entry-bullets li+li {
+      margin-top: 0.4rem;
+    }
+
+    /* Projects & Labs */
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.65rem;
+    }
+
+    .project-title {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .project-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    /* Technical Skills Specification Table */
+    .skills-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 1.25rem;
+      padding: 1.05rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-cat {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-val {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Certifications */
+    .certs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.95rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-row:last-child {
+      border-bottom: none;
+    }
+
+    .cert-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cert-org {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Interests */
+    .interests-box {
+      background: var(--accent-tint);
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.75rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2rem 1.25rem 3.5rem;
+      }
+
+      .sidebar {
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+      }
+
+      .toc {
+        display: none;
+      }
+
+      .edu-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .cert-row {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .cert-org {
+        text-align: left;
+      }
+    }
+
+    /* ==========================================================================
+       CLEAN PRINT STYLES
+       ========================================================================== */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff;
+        font-size: 10pt;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .sidebar {
+        position: static;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #d4d4d4;
+      }
+
+      .monogram,
+      .toc,
+      .btn-print,
+      .hint,
+      .toast {
+        display: none !important;
+      }
+
+      .identity {
+        border-bottom: none;
+        padding-bottom: 0.5rem;
+      }
+
+      .contact-block {
+        border-top: none;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .external-links {
+        margin-top: 0;
+      }
+
+      .pill-link {
+        border: none;
+        padding: 0;
+      }
+
+      .content {
+        gap: 1.5rem;
+      }
+
+      .entry-card,
+      .project-item,
+      .edu-card,
+      .skills-card,
+      .certs-card,
+      .profile-text,
+      .interests-box {
+        border-color: #dcdcdc;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <!-- ======================================================================
+         LEFT STICKY RAIL
+         ====================================================================== -->
+    <aside class="sidebar">
+      <div class="identity">
+        <h1 class="name">Yousef Saeed Ghareeb</h1>
+        <p class="subtitle">Cybersecurity &amp; AI Student &mdash; SOC / Blue Team Enthusiast</p>
+      </div>
+
+      <nav class="toc" aria-label="CV sections">
+        <span class="toc-label">Contents</span>
+        <a class="toc-link active" href="#profile">Profile</a>
+        <a class="toc-link" href="#education">Education</a>
+        <a class="toc-link" href="#training">Training</a>
+        <a class="toc-link" href="#projects">Projects &amp; Labs</a>
+        <a class="toc-link" href="#skills">Technical Skills</a>
+        <a class="toc-link" href="#certifications">Certifications</a>
+        <a class="toc-link" href="#interests">Interests</a>
+      </nav>
+
+      <div class="contact-block">
+        <button class="contact-item" type="button" data-copy="yousefsaeed1858@gmail.com">
+          <span>yousefsaeed1858@gmail.com</span>
+          <span class="hint">Copy</span>
+        </button>
+
+        <button class="contact-item" type="button" data-copy="01065035472">
+          <span>01065035472</span>
+          <span class="hint">Copy</span>
+        </button>
+
+        <div class="external-links">
+          <a class="pill-link" href="https://www.linkedin.com/in/yousef-saeed-gharib/" target="_blank" rel="noopener noreferrer" data-profile-link="linkedin">LinkedIn</a>
+          <a class="pill-link" href="https://tryhackme.com/p/yousefsaeed1858" target="_blank" rel="noopener noreferrer" data-profile-link="tryhackme">TryHackMe</a>
+        </div>
+
+        <button class="btn-print" id="printBtn" type="button">Save / Print PDF</button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN READING COLUMN
+         ====================================================================== -->
+    <main class="content">
+      <!-- PROFILE -->
+      <section class="section" id="profile">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Profile</h2>
+        </div>
+        <p class="profile-text">
+          Artificial Intelligence undergraduate at the Egyptian Russian University with a strong, hands-on interest in
+          cybersecurity &mdash; networking, SOC operations, and digital forensics. Completed two offline, in-person
+          training programs in network and cyber security, built and secured networks from scratch on Packet Tracer, and
+          is actively developing SIEM and packet-analysis skills (Wireshark, Splunk, Elastic) through an ongoing
+          instructor-led SOC course. Comfortable across Linux and Windows environments, with self-studied coverage of
+          CCNA and Security+ material.
+        </p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section" id="education">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="edu-card">
+          <div>
+            <h3 class="edu-degree">Bachelor of Artificial Intelligence</h3>
+            <p class="edu-uni">Egyptian Russian University (Badr City)</p>
+          </div>
+          <div class="edu-meta">
+            <span class="edu-status">Current Student</span>
+            <div class="edu-gpa">GPA: Very Good</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAINING -->
+      <section class="section" id="training">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Training</h2>
+        </div>
+        <div class="stack-list">
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">Network Security &mdash; Trainee &mdash; NTI</h3>
+              <span class="entry-date">Jul 2025 &ndash; Nov 2025</span>
+            </div>
+            <span class="entry-sub">Offline / In-person</span>
+            <ul class="entry-bullets">
+              <li>4-month, in-person network security training covering core networking and security fundamentals.</li>
+              <li>Studied Security+ concepts and tools, and worked hands-on with Burp Suite for web traffic analysis.
+              </li>
+            </ul>
+          </article>
+
+          <article class="entry-card">
+            <div class="entry-header">
+              <h3 class="entry-title">Cyber Security &mdash; Trainee &mdash; ICT Hub</h3>
+              <span class="entry-date">Aug 2024 &ndash; Oct 2024</span>
+            </div>
+            <span class="entry-sub">Offline / In-person</span>
+            <ul class="entry-bullets">
+              <li>2-month, in-person cybersecurity training covering foundational security concepts and practical
+                exercises.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS & LABS -->
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Projects &amp; Labs</h2>
+        </div>
+        <div class="stack-list">
+          <article class="project-item">
+            <h3 class="project-title">Networking Build (Cisco Packet Tracer)</h3>
+            <p class="project-desc">
+              Designed and configured complete networks from scratch &mdash; routers, switches, firewalls, DNS and DHCP
+              servers, multiple interconnected LANs, VLANs, and routing (incl. SPF link-state routing).
+            </p>
+          </article>
+
+          <article class="project-item">
+            <h3 class="project-title">Hardware Security Labs (University Coursework)</h3>
+            <p class="project-desc">
+              Six FPGA-based labs (Cyclone II, EP2C20F484C7) using Quartus and simulation tools, covering AES, Hardware
+              Trojans, JTAG, PUF, TRNG, and LFSR design.
+            </p>
+          </article>
+
+          <article class="project-item">
+            <h3 class="project-title">University Networking Coursework</h3>
+            <p class="project-desc">
+              Multiple additional Cisco Packet Tracer projects completed as part of coursework.
+            </p>
+          </article>
+
+          <article class="project-item">
+            <h3 class="project-title">SOC Instructor-Led Course (Ongoing)</h3>
+            <p class="project-desc">
+              Working hands-on with Wireshark for packet/traffic analysis as part of a live SOC-focused course; gaining
+              working familiarity with SIEM platforms including Splunk and Elastic.
+            </p>
+          </article>
+
+          <article class="project-item">
+            <h3 class="project-title">TryHackMe</h3>
+            <p class="project-desc">
+              Completed the Pre Security path; currently progressing through the SOC Level 1 path.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section class="section" id="skills">
+        <div class="section-heading">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+        <div class="skills-card">
+          <div class="skill-row">
+            <div class="skill-cat">Networking</div>
+            <div class="skill-val">OSI Model, TCP/IP, Routing (incl. SPF), VLANs, Packet Tracer</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Security Tools</div>
+            <div class="skill-val">Wireshark, Splunk, Elastic (SIEM), TryHackMe labs</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Security Knowledge</div>
+            <div class="skill-val">CCNA &amp; Security+ concepts (self-studied), ECIR fundamentals, digital forensics
+              basics</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Programming</div>
+            <div class="skill-val">Python, C++, Java, HTML, CSS, Bash</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Operating Systems</div>
+            <div class="skill-val">Linux, Windows</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-cat">Concepts</div>
+            <div class="skill-val">Object-Oriented Programming (OOP), Cybersecurity Fundamentals</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section class="section" id="certifications">
+        <div class="section-heading">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Certifications</h2>
+        </div>
+        <div class="certs-card">
+          <div class="cert-row">
+            <span class="cert-name">Python Programming</span>
+            <span class="cert-org">Huawei Academy</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-name">Cyber Security</span>
+            <span class="cert-org">Bayt El-Elm El-Masry (US Accredited)</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-name">Network Security</span>
+            <span class="cert-org">NTI</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-name">Cyber Security</span>
+            <span class="cert-org">ICT Hub</span>
+          </div>
+          <div class="cert-row">
+            <span class="cert-name">Cyber Security for Beginners</span>
+            <span class="cert-org">Mahara-Tech</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERESTS -->
+      <section class="section" id="interests">
+        <div class="section-heading">
+          <span class="section-num">07</span>
+          <h2 class="section-title">Interests</h2>
+        </div>
+        <div class="interests-box">
+          SOC / Blue Team operations, Digital Forensics &amp; Incident Response, and continuous learning in security
+          tooling.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Put your full LinkedIn and TryHackMe profile URLs here:
+    const PROFILE_LINKS = {
+      linkedin: "https://www.linkedin.com/in/yousef-saeed-gharib/",
+      tryhackme: "https://tryhackme.com/p/yousefsaeed1858"
+    };
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast("Copied: " + val);
+        } catch {
+          showToast(val);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-profile-link]").forEach((link) => {
+      const key = link.getAttribute("data-profile-link");
+      const url = PROFILE_LINKS[key];
+      if (url) {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      } else {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("Add your " + key + " URL in PROFILE_LINKS inside index.html");
+        });
+      }
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Subtle active section highlight in sidebar
+    const tocLinks = document.querySelectorAll(".toc-link");
+    const sections = Array.from(tocLinks).map((a) => ({
+      link: a,
+      el: document.getElementById(a.getAttribute("href").slice(1))
+    }));
+
+    function updateActiveSection() {
+      let current = sections[0];
+      for (const item of sections) {
+        if (item.el && item.el.getBoundingClientRect().top <= 140) {
+          current = item;
+        }
+      }
+      tocLinks.forEach((a) => a.classList.toggle("active", current && a === current.link));
+    }
+
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    updateActiveSection();
+  </script>
+</body>
+
+</html>
